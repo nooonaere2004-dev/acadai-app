@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><link rel="manifest" href="manifest.webmanifest">
+<title>أكاديمي</title>
+<style>
+body{font-family:system-ui,Arial;margin:0;background:#f4f7f5;color:#17231b}
+header{background:#14532d;color:white;padding:22px 16px}
+main{max-width:760px;margin:auto;padding:16px}
+.card{background:white;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 10px #0001}
+button{border:0;border-radius:10px;padding:12px 16px;margin:5px;background:#166534;color:white;font-size:16px}
+button.secondary{background:#e5eee7;color:#14532d}
+h1{margin:0 0 6px}p{line-height:1.8}
+</style></head>
+<body>
+<header><h1>أكاديمي</h1><div>تعلّم وراجع دروسك مجاناً</div></header>
+<main>
+<div class="card"><h2>المواد التعليمية</h2><p>اختر درساً تجريبياً للبدء.</p>
+<button onclick="showLesson()">أساسيات الرياضيات</button>
+<button class="secondary" onclick="showScience()">مقدمة في العلوم</button></div>
+<section id="lesson" class="card"><h2>مرحباً بك</h2><p>هذا نموذج أولي مستقل. يمكن إضافة دروسك ومحتواك التعليمي إليه.</p></section>
+<div class="card"><h3>الشرح الصوتي</h3><p>يعتمد الصوت العربي المتاح على الأصوات المثبتة في جهازك.</p>
+<button onclick="speak()">▶ تشغيل الشرح</button><button class="secondary" onclick="speechSynthesis.pause()">إيقاف مؤقت</button><button class="secondary" onclick="speechSynthesis.cancel()">إيقاف</button></div>
+</main>
+<script>
+let current="مرحباً بك في أكاديمي. هذا درس تجريبي. يمكنك إضافة الدروس والمحتوى التعليمي الخاص بك.";
+function showLesson(){current="في هذا الدرس نتعرف على أساسيات الرياضيات. الرياضيات تساعدنا على حل المسائل وفهم الأعداد والعمليات الحسابية.";document.getElementById('lesson').innerHTML='<h2>أساسيات الرياضيات</h2><p>'+current+'</p>'}
+function showScience(){current="العلوم تساعدنا على فهم العالم من حولنا. نبدأ بالملاحظة وطرح الأسئلة ثم التجربة للوصول إلى النتائج.";document.getElementById('lesson').innerHTML='<h2>مقدمة في العلوم</h2><p>'+current+'</p>'}
+function speak(){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(current);u.lang='ar-SA';speechSynthesis.speak(u)}
+if('serviceWorker' in navigator) addEventListener('load',()=>navigator.serviceWorker.register('./sw.js'));
+</script></body></html>
